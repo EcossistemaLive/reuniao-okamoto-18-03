@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ata e Insights - Apresentação Executiva</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* 1.1 Paleta de Cores & Tokens */
+        :root {
+            --live-deep: #06192a;
+            --live-glass: rgba(10, 36, 61, 0.70);
+            --live-glass-hover: rgba(15, 45, 75, 0.85);
+            --glass-blur: blur(16px) saturate(180%);
+            --live-accent: #00e800;
+            --live-accent-dim: rgba(0, 232, 0, 0.15);
+            --kinetic-gradient: linear-gradient(90deg, #ffffff 0%, #cccccc 50%, #00e800 100%);
+            --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --ease-fluid: cubic-bezier(0.4, 0.0, 0.2, 1);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-active: rgba(0, 232, 0, 0.4);
+        }
+
+        /* 2.1 Atmosfera e Física */
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: var(--live-deep); /* Camada Base Z-3 */
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Camada Textura Z-2 */
+        .texture-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: url('https://www.transparenttextures.com/patterns/cubes.png');
+            opacity: 0.3;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Camada Luz Dinâmica Z-1 (Flashlight via JS) */
+        .flashlight {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle 600px at 50% 50%, rgba(0, 232, 0, 0.05), transparent 80%);
+            z-index: -1;
+            pointer-events: none;
+            transition: background 0.1s var(--ease-fluid);
+        }
+
+        /* Layout Base */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 20px;
+        }
+
+        .logo {
+            max-height: 50px;
+        }
+
+        /* Tipografia Cinética */
+        h1 {
+            background: var(--kinetic-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            font-size: 2.5rem;
+            background-size: 200% auto;
+            animation: kineticFlow 5s linear infinite;
+            margin: 0;
+        }
+
+        @keyframes kineticFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        h2, h3 {
+            color: var(--live-accent);
+            font-weight: 600;
+        }
+
+        /* 3.1 Cards "Halo" com Física */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .halo-card {
+            background: var(--live-glass);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.5s var(--spring-bounce);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .halo-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--border-active);
+            background: var(--live-glass-hover);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px var(--live-accent-dim);
+        }
+
+        /* Textos Analíticos (Merriweather simulando IA) */
+        .halo-card p, .halo-card li {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #d1d5db;
+            transition: font-family 0.3s ease;
+        }
+
+        .halo-card:hover p, .halo-card:hover li {
+            /* Simulação do Modo Analítico ao focar no card */
+            font-family: 'Merriweather', serif;
+            color: #ffffff;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* 3.2 Botões "Ghost Neon" */
+        .ghost-neon-btn {
+            background: transparent;
+            color: var(--live-accent);
+            border: 1px solid var(--live-accent);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s var(--spring-bounce);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        .ghost-neon-btn:hover {
+            background: var(--live-accent-dim);
+            box-shadow: 0 0 15px var(--live-accent-dim);
+        }
+
+        .ghost-neon-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Rodapé Oficial */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+            border-top: 1px solid var(--border-subtle);
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        footer a {
+            color: var(--live-accent);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 8px var(--live-accent);
+        }
+
+        /* Mobile Intelligence */
+        @media (max-width: 768px) {
+            .flashlight {
+                background: radial-gradient(circle 300px at 50% 0%, rgba(0, 232, 0, 0.1), transparent 70%);
+            }
+            .grid-cards {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .halo-card:hover {
+                transform: none; /* Desativa hover físico no mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="texture-layer"></div>
+    <div class="flashlight" id="flashlight"></div>
+
+    <div class="container">
+        <header>
+            <img src="https://raw.githubusercontent.com/Clebito2/ConsultoriaLive/main/Logo%20live%20oficial-21.png" alt="Live Consultoria Logo" class="logo">
+            <span style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--live-accent);">Modo Executivo</span>
+        </header>
+
+        <div>
+            <h1>Ata e Insights de Alinhamento</h1>
+            <p style="color: #888; margin-top: 8px;">Reunião Estratégica: Operação Buy-Off & Transição de Marca</p>
+        </div>
+
+        <div class="grid-cards">
+            
+            <div class="halo-card">
+                <h2>Oportunidade Comercial</h2>
+                <p>Apuramos que o modelo puramente de corretagem encontra barreiras de compliance. A viabilidade da parceria com as plantas frigoríficas requer pivotagem imediata.</p>
+                <ul>
+                    <li><strong>Ação:</strong> Operar sob o modelo Buy-off.</li>
+                    <li><strong>Foco Logístico:</strong> Priorizar regiões sem atendimento da indústria, como o Distrito Federal.</li>
+                </ul>
+                <button class="ghost-neon-btn">Mapear Clientes DF</button>
+            </div>
+
+            <div class="halo-card">
+                <h2>Contexto Operacional (Indústria)</h2>
+                <p>A produção é estruturada com vendas pré-fixadas (ex: produção de abril vendida para junho para exportação).</p>
+                <ul>
+                    <li>12 operações ativas de rendering.</li>
+                    <li>3.000 toneladas/mês mapeadas nas plantas de Goiás.</li>
+                    <li>Produção empurrada, exigindo alta capacidade de escoamento parceiro.</li>
+                </ul>
+            </div>
+
+            <div class="halo-card">
+                <h2>Estratégia de Branding Corporativo</h2>
+                <p>O desenvolvimento da nova marca para a operação de revenda seguirá o padrão de excelência aplicado às transições recentes.</p>
+                <ul>
+                    <li>Estruturação institucional validada via Sebrae.</li>
+                    <li>Nova identidade visual "Vid" sendo entregue, focada no conceito cinético e analítico.</li>
+                    <li>Integração da IA "Júlio C" como core interativo para os próximos eventos executivos.</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        ₢ Powered by <a href="mailto:cleberdonato@ecossistemalive.com.br">Cléber Donato</a>.
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const flashlight = document.getElementById('flashlight');
+            
+            // Só ativa o efeito de tracking do mouse se for Desktop
+            if (window.matchMedia("(pointer: fine)").matches) {
+                document.addEventListener('mousemove', (e) => {
+                    const x = e.clientX;
+                    const y = e.clientY;
+                    flashlight.style.background = `radial-gradient(circle 600px at ${x}px ${y}px, rgba(0, 232, 0, 0.08), transparent 80%)`;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
